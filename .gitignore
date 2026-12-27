@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+*.local
+*.key
+*.pem
+.streamlit/secrets.toml
+__pycache__/
+.venv/
+*.exe
+*.zip
+*.test
+/relay
+/Relay.html
+/Relay-*.txt
+.DS_Store

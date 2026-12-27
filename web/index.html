@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Relay • Live interpreter</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="logo.svg"><script defer src="live.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><nav><img src="logo.svg" width="36" alt=""><b>Relay</b><span class="subtitle">Live interpreter</span><div class="grow"></div>
+<button id="help" class="plain" data-icon="help">How to use</button><button id="settings" data-icon="settings">Set up Gemini</button></nav></header>
+<main>
+<div id="embedded" hidden>For audio capture, <a id="standalone" target="_blank" rel="noopener noreferrer">open Relay in its own tab ↗</a>. Embedded pages may block sharing.</div>
+<section class="heading"><h1>Live transcript</h1><div class="grow"></div><button id="sample" class="plain" data-icon="book">Try sample</button><button id="export" data-icon="download" disabled>Export</button><button id="clear" class="square" title="Clear transcript" aria-label="Clear transcript" data-icon="trash" disabled></button></section>
+<section class="card live">
+<div class="controls">
+<div class="pair"><select id="from" aria-label="Spoken language"></select><button id="swap" class="plain square" title="Switch languages" aria-label="Switch languages" data-icon="swap"></button><select id="to" aria-label="Translation language"></select></div>
+<div class="grow"></div>
+<select id="source" aria-label="Audio source"><option value="tab">Tab or window</option><option value="mic">Microphone</option></select>
+<button id="mode" data-icon="wave" title="Change capture mode in settings">Gemini 4 Live</button><div class="status"><i></i><span id="state">Ready</span><span id="timer">00:00</span><div id="meter"></div></div>
+<button class="primary" id="start" data-icon="monitor">Start capture</button>
+</div>
+<div class="grid labels"><div data-icon="wave">Transcript <span id="count"></span></div><div data-icon="translate">Translation</div></div>
+<div id="feed" tabindex="0" aria-label="Transcript passages">
+<div id="empty">
+<div id="art" aria-hidden="true"><div id="waves"></div><b>A</b><b>آ</b></div>
+<h2 id="emptyTitle">Ready for your session</h2>
+<p id="hint">Start capture, then choose a tab or window<br>and turn on <strong>Share audio</strong>.</p>
+</div>
+<div id="rows"></div>
+</div>
+<button id="latest" data-icon="down" hidden>Latest</button>
+</section>
+<section class="heading chat"><h2 data-icon="chat">Quick translate</h2><div class="grow"></div><div class="pair"><select id="chatFrom" aria-label="Chat source language"></select><button class="plain square" id="chatSwap" aria-label="Reverse chat languages" title="Reverse chat languages" data-icon="swap"></button><select id="chatTo" aria-label="Chat translation language"></select></div></section>
+<section class="card grid quick">
+<div><textarea id="input" dir="auto" maxlength="16000" aria-label="Chat message" placeholder="Paste a chat message or type here…"></textarea>
+<div class="bar"><button class="plain" id="paste" data-icon="paste">Paste</button><button class="plain" id="reset" hidden>Clear</button><div class="grow"></div><small>Ctrl + Enter</small><button class="primary" id="translate" disabled>Translate</button></div></div>
+<div><div id="output" role="status"></div><div class="bar"><div class="grow"></div><button class="plain" id="copy" data-icon="copy" disabled>Copy</button></div></div>
+</section>
+<footer>Made by Ehsan Razaghi <span>·</span> <a href="https://github.com/EhsanRS/Relay" target="_blank" rel="noreferrer">GitHub</a> <span>·</span> <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noreferrer">Apache License 2.0</a></footer>
+</main>
+<dialog id="config"><form id="setup">
+<h2>Gemini settings</h2><p>Relay runs in your browser. Live mode streams audio to Google, including silence. Google also receives submitted text and session terms. Translated audio is discarded. Get permission before capturing a session. API charges and usage limits may apply.</p>
+<p id="directNotice" hidden>Use your own key on a trusted site. Live mode connects directly to Google with your key in the WebSocket URL. Keep browser logs private.</p>
+<label for="key">Gemini API key</label><input id="key" type="password" placeholder="Paste your key" autocomplete="off" required>
+<p><a target="_blank" rel="noreferrer" href="https://aistudio.google.com/apikey">Get a key in Google AI Studio ↗</a> · Held in this tab only.</p>
+<label for="engine">Capture mode</label><select id="engine"><option value="live">Gemini 4 Live Translate · streaming</option><option value="clips">Short clips · wait for pauses</option></select>
+<label for="limit">Live passage length (words)</label>
+<input id="limit" type="number" min="5" max="200" value="40" required aria-describedby="limitHelp">
+<p id="limitHelp">After this many spoken words, the next sentence starts a new row. Choose 5–200 words.</p>
+<label for="model">Chat, corrections and short clips</label><select id="model"><option value="gemini-helium">Gemini Helium</option><option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite</option><option value="gemini-2.5-flash">Gemini 2.5 Flash</option></select>
+<label for="terms">Session terms or names (optional)</label><textarea id="terms" rows="2" maxlength="1200" placeholder="e.g. speaker names, acronyms, preferred translations"></textarea>
+<p id="testResult" role="status"></p><div class="bar"><button type="button" id="test">Test key</button><div class="grow"></div><button type="button" class="plain close">Cancel</button><button class="primary">Save</button></div>
+</form></dialog>
+<dialog id="guide"><h2>Using Relay</h2><ol>
+<li>Set up Gemini and test your API key. Select the spoken language and the language you want to read. Live Translate detects the spoken language automatically. The source selection guides text direction, corrections and short clips.</li>
+<li>Choose <b>Tab or window</b> for playback in this browser profile and enable <b>Share tab audio</b>. Use a window only when it offers audio. Choose <b>Microphone</b> for nearby speech and allow microphone access when you start. Relay uses one input at a time.</li>
+<li>Watch the level meter. Gemini 4 Live sends audio every 100 ms. Words appear as Google returns them. Short clips mode waits for a pause or about 10 seconds. Only the chosen audio goes to Google. Screen images stay on your device.</li>
+<li>Edit a passage, then retranslate. Editing an active passage starts a new row for incoming words. Use Quick translate for chat in either direction. The sample uses preset text. Editing and retranslating it requires Gemini.</li>
+<li>Stop capture and wait for pending passages. Export before closing or refreshing. Nothing is saved locally unless you export.</li></ol><button class="primary close">Got it</button></dialog>
+<dialog id="confirm"><h2>Clear transcript?</h2><p>This removes all passages and any pending results from this tab.</p><div class="bar"><div class="grow"></div><button class="close">Cancel</button><button class="danger" id="discard">Clear transcript</button></div></dialog>
+<div id="toast" role="status" hidden></div></body></html>

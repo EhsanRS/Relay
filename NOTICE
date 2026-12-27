@@ -1,0 +1,7 @@
+Relay
+Made by Ehsan Razaghi
+Copyright Ehsan Razaghi
+
+Relay is distributed under the Apache License, Version 2.0.
+The Windows launcher uses Gorilla WebSocket, distributed under its own
+BSD-style license. See vendor/github.com/gorilla/websocket/LICENSE.
