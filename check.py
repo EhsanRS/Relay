@@ -8,6 +8,7 @@ with sync_playwright() as pw:
  p.on('console',lambda e: print(e.text[:180]) if e.type=='error' else None)
  audios=[]
  def api(route):
+  assert 'api-revision' not in route.request.headers
   req=route.request.post_data_json
   if len(req['input'])==2:
    audio=base64.b64decode(req['input'][1]['data'])

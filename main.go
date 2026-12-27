@@ -110,9 +110,6 @@ func main() {
 		req, _ := http.NewRequestWithContext(ctx, "POST", endpoint, strings.NewReader(string(body)))
 		req.Header.Set("Content-Type", "application/json")
 		req.Header.Set("x-goog-api-key", r.Header.Get("X-Goog-Api-Key"))
-		if r.URL.Path == "/interactions" {
-			req.Header.Set("Api-Revision", "2026-05-20")
-		}
 		resp, err := client.Do(req)
 		if err != nil {
 			http.Error(w, "Cannot reach Google", 502)

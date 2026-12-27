@@ -179,11 +179,11 @@ async function gemini({text,audio,from,to},cfg=config){
   else data.contents[0].parts.push({inlineData:{mimeType:'audio/wav',data:audio}})
  }
  const headers={'Content-Type':'application/json','x-goog-api-key':cfg.key}
+ // Google rejects Api-Revision in a browser preflight. The steps schema is already the default.
  let url=modern?'/interactions':'/generate'
  if(local){headers['X-Relay']='1';headers['X-Model']=cfg.model}
  else{
   url='https://generativelanguage.googleapis.com/v1beta/'+(modern?'interactions':'models/'+cfg.model+':generateContent')
-  if(modern)headers['Api-Revision']='2026-05-20'
  }
  let response
  try{response=await fetch(url,{method:'POST',headers,body:JSON.stringify(data),signal:AbortSignal.timeout(52000)})}

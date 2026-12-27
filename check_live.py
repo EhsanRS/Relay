@@ -52,6 +52,9 @@ with sync_playwright() as pw:
   if static:
    assert route.request.url=='https://generativelanguage.googleapis.com/v1beta/interactions'
    assert route.request.headers.get('x-goog-api-key')=='test-key'
+   assert route.request.headers.get('content-type')=='application/json'
+   assert 'api-revision' not in route.request.headers
+   assert route.request.post_data_json['store'] is False
   raw=json.dumps({'translation':'تصحیح شد'})
   route.fulfill(json={'steps':[{'type':'model_output','content':[{'type':'text','text':raw}]}]})
  p.route('**/interactions',translate)
